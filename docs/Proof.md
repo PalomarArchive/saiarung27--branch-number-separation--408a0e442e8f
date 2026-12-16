@@ -166,4 +166,4 @@ The [Lean 4.29.0 project](https://github.com/saiarung27/branch-number-separation
 
 [5] [Paley type II construction](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/matrices/hadamard_matrix.html#sage.combinat.matrices.hadamard_matrix.hadamard_matrix_paleyII). SageMath reference manual, Hadamard matrices.
 
-Claude suggested the problem. OpenAI Codex developed the proof, formalization, checks and exposition with Sai Arun Gunuganti. This preprint invites human review. Priority remains unconfirmed.
+The proof and formalization were developed with AI assistance. This preprint invites human review. Priority remains unconfirmed.

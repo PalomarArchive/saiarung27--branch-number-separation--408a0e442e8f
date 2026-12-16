@@ -7,7 +7,7 @@
 
 Can the best differential branch number from four bits to fourteen differ from the best linear branch number in the reverse direction? **Yes. The two values are 9 and 8.** Both optimizations allow arbitrary maps, including nonlinear ones.
 
-This answers [Open Problem 1 of Anne Canteaut and Shahram Rasoolzadeh](https://opencryptology.org/2026/3157.pdf#page=13) in the version dated 4 December 2026. The [review notes](docs/Review.md) distinguish the earlier constructions from the obstruction proved here. Priority remains unconfirmed. The work is AI-assisted and has not been peer reviewed.
+This answers [Open Problem 1 of Anne Canteaut and Shahram Rasoolzadeh](https://opencryptology.org/2026/3157.pdf#page=13) in the version dated 4 December 2026. The [review notes](docs/Review.md) distinguish the earlier constructions from the obstruction proved here. This preprint has not been peer reviewed. Priority remains unconfirmed.
 
 [Four-page proof](docs/Proof.md) · [Illustrated guide and PDFs on Zenodo](https://doi.org/10.5281/zenodo.25305131) · [Formal statements](audit/Spec.lean) · [Audit log](audit/verified.txt) · [Citation](CITATION.cff)
 
@@ -58,6 +58,6 @@ To inspect the hand computations using only Python, run `python3 audit/check.py`
 
 ## Attribution and review
 
-Claude suggested the problem. OpenAI Codex developed the argument, formal proofs, computations, diagrams and writing with Sai Arun Gunuganti. The author invites independent review of the definitions, proof, code and attribution. Please [open an issue](https://github.com/saiarung27/branch-number-separation/issues) with a precise statement, counterexample or earlier source.
+The proof and formalization were developed with AI assistance. The author invites independent review of the definitions, proof, code and attribution. Please [open an issue](https://github.com/saiarung27/branch-number-separation/issues) with a precise statement, counterexample or earlier source.
 
 Cite Sai Arun Gunuganti, *A separation of linear and differential branch numbers*, version 1.0.0, Zenodo (2026), [doi:10.5281/zenodo.25305131](https://doi.org/10.5281/zenodo.25305131). Original material is available under [CC BY 4.0](LICENSE).

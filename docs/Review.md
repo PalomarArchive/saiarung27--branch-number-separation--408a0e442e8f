@@ -51,5 +51,3 @@ Searches covered the problem title, author names, MLBN and MDBN, systematic and 
 ## Open for external review
 
 The primary checks for a reviewer are the unrestricted-map quantifiers, the parity extension at odd cutoffs, the row multiplicity model and the first-moment estimate. Rebuild from the archived source and inspect the statements even if the automated checks pass. The formal results imply neither exact minimum array sizes nor exact linear optima throughout the large family. Human peer review and a definitive priority assessment remain outstanding.
-
-This is an AI-assisted preprint. Claude suggested investigating the problem. OpenAI Codex developed the proof, Lean code, verification scripts, literature comparison and exposition in collaboration with Sai Arun Gunuganti.

@@ -35,7 +35,7 @@ function page(s, i) {
     return '<p class="'+cl+'">'+inline(block)+'</p>';
   }).join('\n');
   const topics = ['Branch numbers', 'Orthogonal arrays', 'The threshold', 'Verification'];
-  return '<article id="p'+(i+1)+'"><header><span>Research note</span> <span>'+topics[i]+'</span></header><main>'+body+'</main><footer><span><a href="https://doi.org/10.5281/zenodo.25305131">10.5281/zenodo.25305131</a> &nbsp; / &nbsp; CC BY 4.0 &nbsp; / &nbsp; AI-assisted preprint</span><span>'+(i+1)+' &nbsp; / &nbsp; 4</span></footer></article>';
+  return '<article id="p'+(i+1)+'"><header><span>Research note</span> <span>'+topics[i]+'</span></header><main>'+body+'</main><footer><span><a href="https://doi.org/10.5281/zenodo.25305131">10.5281/zenodo.25305131</a> &nbsp; / &nbsp; CC BY 4.0 &nbsp; / &nbsp; Preprint</span><span>'+(i+1)+' &nbsp; / &nbsp; 4</span></footer></article>';
 }
 const sections = source.split('\n---\n').map(page);
 const style = fs.readFileSync(path.join(__dirname,'note.css'), 'utf8');

@@ -12,7 +12,7 @@ license: CC-BY-4.0
 url: https://github.com/saiarung27/branch-number-separation
 repository-code: https://github.com/saiarung27/branch-number-separation
 abstract: >-
-  AI-assisted proof and Lean verification of a separation between
+  Proof and Lean verification of a separation between
   optimal differential and linear branch numbers in reversed dimensions.
   Such a separation exists for some larger dimension exactly when the
   smaller dimension is at least four. Includes a variance bound for binary
