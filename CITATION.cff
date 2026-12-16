@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: Please cite the archived research note when referring to this proof.
+title: A separation of linear and differential branch numbers
+type: software
+authors:
+  - family-names: Gunuganti
+    given-names: Sai Arun
+version: 1.0.0
+date-released: '2026-12-16'
+doi: 10.5281/zenodo.25305131
+license: CC-BY-4.0
+url: https://github.com/saiarung27/branch-number-separation
+repository-code: https://github.com/saiarung27/branch-number-separation
+abstract: >-
+  AI-assisted proof and Lean verification of a separation between
+  optimal differential and linear branch numbers in reversed dimensions.
+  Such a separation exists for some larger dimension exactly when the
+  smaller dimension is at least four. Includes a variance bound for binary
+  orthogonal arrays, explicit witnesses and reproducible checks.
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Gunuganti
+      given-names: Sai Arun
+  title: A separation of linear and differential branch numbers
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25305131
+  url: https://zenodo.org/records/25305131

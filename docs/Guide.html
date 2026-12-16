@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Why nine becomes eight · An illustrated guide</title>
+<style>
+@page {size:A4;margin:0}
+* {box-sizing:border-box}
+:root {--ink:#112f44;--teal:#00685f;--burg:#943f26;--line:#b4c7cc;--wash:#eaf5f3;}
+body {margin:0;color:var(--ink);font:12pt/1.34 Cambria,Georgia,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article {position:relative;break-after:page;width:210mm;height:296.8mm;padding:15mm 18mm 17mm}
+article:last-child {break-after:auto}
+header,footer,.sub,.label,figcaption,table,h2,.result {font-family:Calibri,Arial,sans-serif}
+header,footer {display:flex;justify-content:space-between;align-items:center;color:var(--teal)}
+header {border-bottom:1.4pt solid var(--teal);padding-bottom:7pt;font:bold 9.4pt Calibri,Arial,sans-serif;letter-spacing:1.2pt;text-transform:uppercase;margin-bottom:17pt}
+footer {position:absolute;bottom:10.8mm;left:18mm;right:18mm;border-top:.7pt solid var(--line);padding-top:6pt;font-size:9pt}
+h1 {font-size:27pt;line-height:1.04;letter-spacing:-.68pt;margin:0 0 9pt}
+h2 {color:var(--teal);font-size:16pt;margin:14pt 0 4pt;line-height:1.12}
+p {margin:0 0 6pt}
+.sub {color:#425d6d;font-size:10.5pt;letter-spacing:.2pt;margin-bottom:14pt}
+.lead {font-size:13.5pt;line-height:1.3}
+a {color:var(--teal);text-underline-offset:2pt}
+figure {margin:10pt 0 12pt}
+figcaption {font-size:10.5pt;line-height:1.24;color:#385463;margin-top:5pt}
+svg {display:block;width:100%;height:auto;font:16px Calibri,Arial,sans-serif;fill:var(--ink)}
+.result {padding:10pt 13pt;background:var(--wash);border-left:2.6pt solid var(--teal);font-size:12.3pt;margin:13pt 0 0}
+b {color:#064f50}
+.accent {color:var(--burg)}
+table {width:100%;border-collapse:collapse;font-size:11.7pt;margin:10pt 0}
+th,td {text-align:center;padding:5pt;border-bottom:1px solid var(--line)}
+th {color:var(--teal);background:var(--wash)} th:first-child,td:first-child{text-align:left}
+.note {font:10.6pt/1.35 Calibri,Arial,sans-serif;color:#375768;}
+@media screen {body {background:#edf1f2;} article {background:white;margin:15px auto;box-shadow:0 2px 12px #1232;}}
+</style></head>
+<body>
+<article>
+<header><span>Branch numbers &nbsp; / &nbsp; Illustrated guide</span><span>01 &nbsp; The question</span></header>
+<h1>Why nine becomes eight</h1>
+<p class="sub">Sai Arun Gunuganti &nbsp; · &nbsp; 16 December 2026 &nbsp; · &nbsp; Companion to the Lean-verified research note</p>
+<p class="lead">How far apart can we keep 16 binary messages? And if we reverse the input and output sizes, how many bits can we inspect before we detect a pattern? These two questions can have different answers.</p>
+<h2>Four bits in, fourteen bits out</h2>
+<p>Keep the four input bits and attach the fourteen output bits. Each of the 16 possible inputs now has an 18-bit word. Count the places where two words differ. The smallest count among all 120 pairs is the <b>differential branch number</b>.</p>
+<figure>
+<svg viewBox="0 0 664 138" role="img" aria-label="The words for inputs 0000 and 0001 differ in eight output positions and one input position.">
+<text x="294" y="17" text-anchor="middle">14 output bits</text><text x="593" y="17" text-anchor="middle">4 input bits</text>
+<path d="M63 26 H522 M533 26 H653" stroke="#92acb7" stroke-width="1.5"/>
+<text x="0" y="55">Row 0</text><text x="0" y="94">Row 1</text>
+<g transform="translate(79,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">0</text><text y="94">1</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(112,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">1</text><text y="94">0</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(145,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">0</text><text y="94">1</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(178,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">1</text><text y="94">1</text></g></g>
+<g transform="translate(211,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">1</text><text y="94">1</text></g></g>
+<g transform="translate(244,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">1</text><text y="94">1</text></g></g>
+<g transform="translate(277,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">1</text><text y="94">0</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(310,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">0</text><text y="94">0</text></g></g>
+<g transform="translate(343,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">0</text><text y="94">1</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(376,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">1</text><text y="94">1</text></g></g>
+<g transform="translate(409,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">1</text><text y="94">0</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(442,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">0</text><text y="94">1</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(475,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">1</text><text y="94">1</text></g></g>
+<g transform="translate(508,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">1</text><text y="94">0</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+<g transform="translate(546,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">0</text><text y="94">0</text></g></g>
+<g transform="translate(579,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">0</text><text y="94">0</text></g></g>
+<g transform="translate(612,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#eaf0f3"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#405a67"><text y="56">0</text><text y="94">0</text></g></g>
+<g transform="translate(645,0)"><rect x="-14" y="32" width="28" height="72" rx="3" fill="#fae8de"/><g text-anchor="middle" font-family="Consolas,monospace" font-size="21" fill="#8d3619"><text y="56">0</text><text y="94">1</text><circle cy="117" r="4" fill="#a44625"/></g></g>
+</svg>
+<figcaption>Each orange dot marks one disagreement. The words come from the first two entries on page 1 of the proof, after deleting the highest bit. Read the input at the right.</figcaption>
+</figure>
+<p>The full table has 61 pairs at distance nine and 59 at larger distances. Can all pairs reach ten? A column splits the 16 rows into zeros and ones. Even the best split, eight of each, separates only 64 pairs. Across 18 columns we have at most 18 × 64 = 1,152 disagreements. Ten per pair would take 1,200. <b>The best possible minimum is nine.</b></p>
+<h2>Fourteen bits in, four bits out</h2>
+<p>Reverse the sizes. There are now 16,384 rows, one per input. Select any nonempty set of columns and add their bits modulo two in each row. If the two parities occur unequally often, the selection reveals a bias. The smallest number of columns revealing a bias is the <b>linear branch number</b>. The map itself can be nonlinear.</p>
+<p>To reach nine, all selections of up to eight columns must have zero bias. Equivalently, in every eight columns, each of the 256 possible patterns must occur exactly 64 times. Such a table is called a binary orthogonal array of strength eight.</p>
+<div class="result"><b>The obstacle</b> &nbsp; We would need at least 17,920 rows to balance all those projections. The next two pages show why even 16,384 rows with repetitions cannot work.</div>
+<footer><span>AI-assisted preprint &nbsp; / &nbsp; CC BY 4.0 &nbsp; / &nbsp; <a href="https://doi.org/10.5281/zenodo.25305131">10.5281/zenodo.25305131</a></span><b>1 &nbsp; / &nbsp; 3</b></footer>
+</article>
+<article>
+<header><span>Branch numbers &nbsp; / &nbsp; Illustrated guide</span><span>02 &nbsp; The obstruction</span></header>
+<h1>A count that cannot sit still</h1>
+<p class="lead">Imagine the balanced table exists. From it we can build an integer count whose average is 2½. Arithmetic forces the count to vary. Balance would force it to vary too little.</p>
+<h2>First make a symmetric table</h2>
+<p>Append a zero to each row. Add a second copy with all 19 bits flipped. Every odd selection is now balanced because the two copies give opposite parities. For any even selection of two to eight bits, balance follows from the old columns. The new table has strength nine. Its 32,768 rows occupy, counting repetitions, one row per 16 possible words on average.</p>
+<h2>Count the rows near each end of an edge</h2>
+<p>Pick a uniform 19-bit word <i>x</i>. Flip a uniformly chosen bit to get <i>y</i>. These words are neighbors. At each end, count the rows equal to that word or one bit away. Add both counts to obtain <b>Z</b>. Include repeated rows each time they occur.</p>
+<figure>
+<svg viewBox="0 0 656 213" role="img" aria-label="Two neighborhoods with 18 unique locations on each side and two shared locations x and y. Each neighborhood contains 20 words.">
+<ellipse cx="230" cy="100" rx="176" ry="91" fill="#d3eeea" stroke="#00685f" stroke-width="2"/>
+<ellipse cx="426" cy="100" rx="176" ry="91" fill="#f9e2d6" fill-opacity=".8" stroke="#a44625" stroke-width="2"/>
+<circle cx="100" cy="57" r="5.8" fill="#00685f"/><circle cx="118" cy="57" r="5.8" fill="#00685f"/><circle cx="136" cy="57" r="5.8" fill="#00685f"/><circle cx="154" cy="57" r="5.8" fill="#00685f"/><circle cx="172" cy="57" r="5.8" fill="#00685f"/><circle cx="190" cy="57" r="5.8" fill="#00685f"/><circle cx="100" cy="75" r="5.8" fill="#00685f"/><circle cx="118" cy="75" r="5.8" fill="#00685f"/><circle cx="136" cy="75" r="5.8" fill="#00685f"/><circle cx="154" cy="75" r="5.8" fill="#00685f"/><circle cx="172" cy="75" r="5.8" fill="#00685f"/><circle cx="190" cy="75" r="5.8" fill="#00685f"/><circle cx="100" cy="93" r="5.8" fill="#00685f"/><circle cx="118" cy="93" r="5.8" fill="#00685f"/><circle cx="136" cy="93" r="5.8" fill="#00685f"/><circle cx="154" cy="93" r="5.8" fill="#00685f"/><circle cx="172" cy="93" r="5.8" fill="#00685f"/><circle cx="190" cy="93" r="5.8" fill="#00685f"/>
+<circle cx="466" cy="57" r="5.8" fill="#a44625"/><circle cx="484" cy="57" r="5.8" fill="#a44625"/><circle cx="502" cy="57" r="5.8" fill="#a44625"/><circle cx="520" cy="57" r="5.8" fill="#a44625"/><circle cx="538" cy="57" r="5.8" fill="#a44625"/><circle cx="556" cy="57" r="5.8" fill="#a44625"/><circle cx="466" cy="75" r="5.8" fill="#a44625"/><circle cx="484" cy="75" r="5.8" fill="#a44625"/><circle cx="502" cy="75" r="5.8" fill="#a44625"/><circle cx="520" cy="75" r="5.8" fill="#a44625"/><circle cx="538" cy="75" r="5.8" fill="#a44625"/><circle cx="556" cy="75" r="5.8" fill="#a44625"/><circle cx="466" cy="93" r="5.8" fill="#a44625"/><circle cx="484" cy="93" r="5.8" fill="#a44625"/><circle cx="502" cy="93" r="5.8" fill="#a44625"/><circle cx="520" cy="93" r="5.8" fill="#a44625"/><circle cx="538" cy="93" r="5.8" fill="#a44625"/><circle cx="556" cy="93" r="5.8" fill="#a44625"/>
+<g text-anchor="middle" font-size="17"><text x="145" y="124">18 other words</text><text x="145" y="145">near x</text>
+<text x="511" y="124">18 other words</text><text x="511" y="145">near y</text>
+<path d="M292 87 H364" stroke="#112f44" stroke-width="3"/><circle cx="292" cy="87" r="8"/><circle cx="364" cy="87" r="8"/>
+<text x="292" y="67" font-style="italic">x</text><text x="364" y="67" font-style="italic">y</text>
+<text x="328" y="121" font-weight="bold">Counted</text><text x="328" y="142" font-weight="bold">twice</text></g></svg>
+<figcaption>Dots show possible word locations. Only x and y lie in both neighborhoods. Each endpoint sees 20 locations. Across the two ends, we count 40 with overlap included.</figcaption>
+</figure>
+<p>Every location in this count is uniform as <i>x</i> varies. The expected number of rows is therefore 40 × 1/16 = <b>2½</b>. This average needs no assumption about independence.</p>
+<h2>Now use the half unit</h2>
+<p>Every integer lies at least ½ away from 2½. The square of that distance is at least ¼. The average squared distance from the mean is called the variance, so <b>the variance must be at least ¼</b>. Even splitting the counts equally between two and three only reaches this minimum.</p>
+<div class="result"><b>Why the edge matters</b> &nbsp; Adding the two counts keeps them integral. It also cancels every parity pattern that changes sign when we cross the edge.</div>
+<footer><span>AI-assisted preprint &nbsp; / &nbsp; CC BY 4.0 &nbsp; / &nbsp; <a href="https://doi.org/10.5281/zenodo.25305131">10.5281/zenodo.25305131</a></span><b>2 &nbsp; / &nbsp; 3</b></footer>
+</article>
+<article>
+<header><span>Branch numbers &nbsp; / &nbsp; Illustrated guide</span><span>03 &nbsp; The contradiction</span></header>
+<h1>Balance leaves too little variation</h1>
+<p class="lead">To see how much variation survives, separate the row counts into parity patterns. A pattern assigns +1 or −1 to each word according to the parity of a selected group of bits.</p>
+<h2>Which patterns can survive?</h2>
+<p>These patterns form an orthogonal basis. That means every count can be written as a sum of patterns and their squared contributions add without cross terms. Balance eliminates all patterns selecting one through nine bits. The constant pattern sets the average.</p>
+<p>Consider a surviving pattern using <i>j</i> bits. At each endpoint it contributes one copy from the center, 19 − <i>j</i> copies with the same sign and <i>j</i> with the opposite sign. This gives a factor of 20&nbsp;−&nbsp;2<i>j</i>. In particular, every pattern with exactly ten bits disappears.</p>
+<p>Adding the other endpoint cancels the pattern in <i>j</i> of the 19 directions. In the others it doubles. Averaging the squares gives each pattern a multiplier of 16(<i>j</i> − 10)²(19 − <i>j</i>)/19. Page 2 of the proof bounds the sum using a first-moment estimate and the fact that (<i>j</i> − 10)(19 − <i>j</i>) never exceeds 20 for these integer weights.</p>
+<figure>
+<svg viewBox="0 0 656 131" role="img" aria-label="The upper bound on variance is five over 38, about 0.132. The lower bound is one quarter or 0.25. The ranges do not intersect.">
+<g font-size="17" font-weight="bold"><text x="22" y="21" fill="#00685f">Balance allows at most 5/38</text><text x="634" y="21" text-anchor="end" fill="#943f26">Integers require at least 1/4</text></g>
+<path d="M24 61 H632" stroke="#b4c7cc" stroke-width="2"/>
+<path d="M24 61 H274" stroke="#00685f" stroke-width="14"/>
+<path d="M499 61 H624" stroke="#a44625" stroke-width="14"/><path d="M618 48 L640 61 L618 74Z" fill="#a44625"/>
+<path d="M274 36 V83" stroke="#00685f" stroke-width="2.5"/><path d="M499 36 V83" stroke="#a44625" stroke-width="2.5"/>
+<text x="386" y="55" font-size="17" text-anchor="middle">No overlap</text>
+<g text-anchor="middle"><text x="24" y="101">0</text><text x="274" y="101">≈ 0.132</text><text x="499" y="101">0.25</text><text x="632" y="101">0.32</text></g>
+<text x="328" y="127" text-anchor="middle">Variance of the count Z</text>
+</svg>
+<figcaption>Substitute length 19, cutoff 10 and density 1/16 in inequality (1). The right side is (16/19) × 20 × (1/128) = 5/38. There is no possible value of the variance.</figcaption>
+</figure>
+<h2>Why eight is attainable</h2>
+<p>Take the 15 nonzero four-bit columns and append three different unit columns. Any nonzero parity of the four rows has weight at least eight. One parity misses all three extra columns, giving exactly eight. Put the four original unit columns first. The remaining 14 specify a linear map whose first biased selection has size eight, as shown on page 1 of the proof.</p>
+<table><tr><th>Number of bits on the larger side</th><th>14</th><th>15</th><th>29</th><th>30</th></tr>
+<tr><td>Best differential value from four bits</td><td>9</td><td>10</td><td>17</td><td>18</td></tr>
+<tr><td>Best linear value to four bits</td><td>8</td><td>9</td><td>16</td><td>17</td></tr></table>
+<p class="note">Canteaut and Rasoolzadeh ask whether these maxima can differ in <a href="https://opencryptology.org/2026/3157.pdf#page=13">Open Problem 1</a>. For each smaller dimension of at least four, the <a href="https://github.com/saiarung27/branch-number-separation">proof and Lean files</a> give at least one such pair. Below four, the maxima always agree. Claude suggested the problem. OpenAI Codex assisted with the proof, formalization and writing.</p>
+<footer><span>AI-assisted preprint &nbsp; / &nbsp; CC BY 4.0 &nbsp; / &nbsp; <a href="https://doi.org/10.5281/zenodo.25305131">10.5281/zenodo.25305131</a></span><b>3 &nbsp; / &nbsp; 3</b></footer>
+</article></body></html>

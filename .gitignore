@@ -1,0 +1,6 @@
+.lake/
+__pycache__/
+*.pyc
+node_modules/
+docs/Proof.html
+.DS_Store

@@ -1,0 +1,9 @@
+name = "BranchSeparation"
+version = "1.0.0"
+defaultTargets = ["BranchSeparation"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BranchSeparation"

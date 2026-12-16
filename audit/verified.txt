@@ -1,0 +1,99 @@
+Local clean build and audit, 2026-12-16
+The interpreter path is abbreviated to python3. All other output is from the tools.
+The final line records the observed exit status of the fresh replay.
+
+$ python3 audit/verify.py
+Source hashes passed. A weakened statement failed the hash guard.
+$ lean --version
+Lean (version 4.29.0, x86_64-w64-windows-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+$ lake build
+✔ [2/15] Built BranchSeparation.Cube (5.4s)
+✔ [3/15] Built BranchSeparation.Walsh (1.9s)
+✔ [4/15] Built BranchSeparation.Edge (2.2s)
+✔ [5/15] Built BranchSeparation.Arrays (3.1s)
+✔ [6/15] Built BranchSeparation.Branch (1.5s)
+✔ [7/15] Built BranchSeparation.Linear (1.3s)
+✔ [8/15] Built BranchSeparation.Witness (5.2s)
+✔ [9/15] Built BranchSeparation.Seed (15s)
+✔ [10/15] Built BranchSeparation.Family (2.2s)
+✔ [11/15] Built BranchSeparation.Small (3.7s)
+✔ [12/15] Built BranchSeparation.Consequences (2.4s)
+✔ [13/15] Built BranchSeparation.Variance (1.3s)
+ℹ [14/15] Built BranchSeparation (2.2s)
+info: BranchSeparation.lean:5:0: Branch.openProblem1 : ∃ k n, 0 < k ∧ k ≤ n ∧ Gap k n
+info: BranchSeparation.lean:6:0: Branch.theorem1 :
+  (OptD 4 14 9 ∧ OptL 14 4 8) ∧
+    (OptD 4 15 10 ∧ OptL 15 4 9) ∧ (OptD 4 29 17 ∧ OptL 29 4 16) ∧ OptD 4 30 18 ∧ OptL 30 4 17
+info: BranchSeparation.lean:7:0: Branch.theorem2 (r : Nat) :
+  5 + r ≤ large r ∧
+    ↑(large r) + ↑(5 + r) + 2 = 68 * 2 ^ r ∧
+      OptD (5 + r) (large r) (34 * 2 ^ r) ∧ ∀ (G : Word (large r) → Word (5 + r)), ¬LB G (34 * 2 ^ r)
+info: BranchSeparation.lean:8:0: Branch.equal_small {k : Nat} (hk : 0 < k) (hl : k < 4) (n : Nat) : Same k n
+info: BranchSeparation.lean:9:0: Branch.threshold (k : Nat) (hk : 0 < k) : (∃ n, k ≤ n ∧ ¬Same k n) ↔ 4 ≤ k
+info: BranchSeparation.lean:10:0: Branch.variance {n : Nat} (f : Word n → Int) (d : Int) (hs : ArrayOfStrength f (d - 1)) (hd : ↑n ≤ 2 * d) :
+  have Q := 2 ^ n;
+  have T := total (cube n) f;
+  have a := 4 * d * T / Q;
+  have r := 4 * d * T - a * Q;
+  ↑n * r * (Q - r) ≤ 8 * ((↑n - d) * (↑n - d) / 4) * (2 * d * T * T - (2 * d - ↑n) * T * Q)
+info: BranchSeparation.lean:11:0: Branch.no18 (f : Word 18 → Int) (hn : ∀ (x : Word 18), 0 ≤ f x) (ht : total (cube 18) f = 16384) : ¬Vanishes f 9
+info: BranchSeparation.lean:12:0: Branch.no19 (f : Word 19 → Int) (hn : ∀ (x : Word 19), 0 ≤ f x) (ht : total (cube 19) f = 32768) : ¬Vanishes f 10
+info: BranchSeparation.lean:13:0: Branch.size18 (f : Word 18 → Int) (h : ArrayOfStrength f 8) : 17920 ≤ total (cube 18) f
+info: BranchSeparation.lean:14:0: Branch.size19 (f : Word 19 → Int) (h : ArrayOfStrength f 9) : 35840 ≤ total (cube 19) f
+info: BranchSeparation.lean:15:0: Branch.five14 : OptL 14 5 8
+info: BranchSeparation.lean:16:0: Branch.five15 : OptL 15 5 9
+info: BranchSeparation.lean:18:0: 'Branch.openProblem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:19:0: 'Branch.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:20:0: 'Branch.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:21:0: 'Branch.equal_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:22:0: 'Branch.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:23:0: 'Branch.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:24:0: 'Branch.no18' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:25:0: 'Branch.no19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:26:0: 'Branch.size18' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:27:0: 'Branch.size19' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:28:0: 'Branch.five14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BranchSeparation.lean:29:0: 'Branch.five15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (15 jobs).
+$ lake env lean -DwarningAsError=true audit/Spec.lean
+$ lake env leanchecker -v BranchSeparation
+replaying BranchSeparation
+replaying BranchSeparation.Witness
+replaying BranchSeparation.Walsh
+replaying BranchSeparation.Variance
+replaying BranchSeparation.Small
+replaying BranchSeparation.Seed
+replaying BranchSeparation.Linear
+replaying BranchSeparation.Family
+replaying BranchSeparation.Edge
+replaying BranchSeparation.Cube
+replaying BranchSeparation.Consequences
+replaying BranchSeparation.Branch
+replaying BranchSeparation.Arrays
+$ python3 audit/check.py
+n=14, k=4: DBN 9, LBN 8, pairs {9: 61, 10: 56, 11: 1, 12: 1, 13: 1}
+n=15, k=4: DBN 10, LBN 9, pairs {10: 117, 12: 2, 14: 1}
+n=29, k=4: DBN 17, LBN 16, pairs {17: 61, 18: 56, 19: 1, 20: 1, 21: 1}
+n=30, k=4: DBN 18, LBN 17, pairs {18: 117, 20: 2, 22: 1}
+Five output bits: both linear witnesses pass.
+L=19, d=10, k=4: variance at most 5/38, at least 1/4.
+L=34, d=18, k=4: variance at most 4/17, at least 1/4.
+L=66, d=34, k=5: variance at most 4/33, at least 3/16.
+k=5: verified 32 systematic words of length 66, distance 34.
+k=6: verified 64 systematic words of length 134, distance 68.
+k=7: verified 128 systematic words of length 270, distance 136.
+k=8: verified 256 systematic words of length 542, distance 272.
+All finite checks passed.
+$ lake env lean -DwarningAsError=true --stdin
+Control accepted
+$ lake env lean -DwarningAsError=true --stdin
+Rejected at line 8: one output bit in the length-18 code
+Rejected at line 9: distance 11 for the length-19 code
+Rejected at line 10: linear witness at 9 instead of 8
+Rejected at line 11: edge multiplier cap lowered to 159
+Rejected at line 12: one output bit of the family seed
+Rejected at line 13: five-output linear witness raised to 10
+AUDIT PASSED
+$ lake env leanchecker --fresh -v BranchSeparation
+replaying BranchSeparation with --fresh
+Fresh replay exit status 0.
