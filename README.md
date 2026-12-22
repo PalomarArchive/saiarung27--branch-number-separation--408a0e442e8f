@@ -33,7 +33,7 @@ The argument works for orthogonal arrays with repeated rows. It proves lower bou
 
 ## Reproduce the checks
 
-Use Python 3.10 or newer and [Lean with Lake](https://lean-lang.org/install/). The toolchain file pins Lean 4.29.0. The proof has no third-party Lean dependencies. Run from a clean checkout at the repository root. On Windows the Python command may be `python`.
+Use Python 3.10 or newer and [Lean with Lake](https://lean-lang.org/install/). The toolchain file pins Lean 4.38.0-rc2. The proof has no third-party Lean dependencies. Run from a clean checkout at the repository root. On Windows the Python command may be `python`.
 
 ```sh
 python3 audit/verify.py

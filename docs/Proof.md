@@ -152,7 +152,7 @@ This contradiction uses the same integer constraint as the variance proof. It ru
 
 ## Formal verification and scope
 
-The [Lean 4.29.0 project](https://github.com/saiarung27/branch-number-separation) proves both theorems, the threshold, inequality (1), the size bounds and the two five-output optima. It checks the 32-word seed at $k=5$ directly. For each later step replace a codeword $c$ by $(b,c,b,c\oplus b\mathbf1)$ for $b=0,1$. With equal new bits distances double. With opposite bits the two blocks contribute $L$ in total, plus two for the new bits. The new distance is $2D$ in either case. The systematic coordinates remain visible. This gives an alternative to the tensor construction. Python checks the Paley seed, finite witnesses, edge multipliers and cubic arithmetic.
+The [Lean 4.38.0-rc2 project](https://github.com/saiarung27/branch-number-separation) proves both theorems, the threshold, inequality (1), the size bounds and the two five-output optima. It checks the 32-word seed at $k=5$ directly. For each later step replace a codeword $c$ by $(b,c,b,c\oplus b\mathbf1)$ for $b=0,1$. With equal new bits distances double. With opposite bits the two blocks contribute $L$ in total, plus two for the new bits. The new distance is $2D$ in either case. The systematic coordinates remain visible. This gives an alternative to the tensor construction. Python checks the Paley seed, finite witnesses, edge multipliers and cubic arithmetic.
 
 ## References and disclosure
 
