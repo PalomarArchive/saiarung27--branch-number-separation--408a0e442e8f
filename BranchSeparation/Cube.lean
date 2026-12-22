@@ -120,7 +120,7 @@ def dist (x y : Word n) := total (idx n) (fun i => if x i = y i then 0 else 1)
   unfold wt; rw [isucc]; simp
 @[simp] theorem dist_put (a b : Bool) (x y : Word n) :
     dist (put a x) (put b y) = (if a = b then 0 else 1) + dist x y := by
-  unfold dist; rw [isucc]; simp
+  cases a <;> cases b <;> simp [dist, isucc]
 @[simp] theorem dist_self (x : Word n) : dist x x = 0 := by simp [dist, iconst]
 @[simp] theorem wt_zero (n : Nat) : wt (zero n) = 0 := by simp [wt, zero, bit, iconst]
 theorem wt_nn (x : Word n) : 0 ≤ wt x := by

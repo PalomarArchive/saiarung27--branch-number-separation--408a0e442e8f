@@ -1,4 +1,4 @@
-"""Rebuild and audit the Lean project. Python 3.10+ with Lean 4.29.0 and Lake."""
+"""Rebuild and audit the Lean project. Python 3.10+ with Lean 4.38.0-rc2 and Lake."""
 from hashlib import sha256
 from pathlib import Path
 import os
@@ -75,15 +75,23 @@ def negative_tests():
 def main():
     frozen()
     version = run(["lean","--version"])
-    require("version 4.29.0," in version, "Check the lean-toolchain pin")
+    require("version 4.38.0-rc2," in version, "Check the lean-toolchain pin")
     build = run(["lake","build"])
     for name in THEOREMS:
         target = f"'Branch.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         require(build.count(target) == 1, "Unexpected axiom list for " + name)
     run(["lake","env","lean","-DwarningAsError=true","audit/Spec.lean"])
-    replay = run(["lake","env","leanchecker","-v","BranchSeparation"])
-    for name in ["BranchSeparation"] + ["BranchSeparation."+s for s in MODULES]:
-        require("replaying "+name in replay.splitlines(), "Missing replay for " + name)
+    # Lean 4.38 leanchecker only supports export-based checking.
+    import tempfile
+    with tempfile.NamedTemporaryFile(suffix=".export", delete=False) as f:
+        export_path = f.name
+    # leanexport writes to stdout; capture it into the export file.
+    import subprocess
+    with open(export_path, "w", encoding="utf-8") as f:
+        subprocess.run(["lake","env","leanexport","BranchSeparation","--"] + ["Branch."+t for t in THEOREMS],
+                       stdout=f, check=True)
+    replay = run(["lake","env","leanchecker","--from-export",export_path])
+    require("accepts" in replay, "Kernel replay did not accept the export")
     run([sys.executable,"audit/check.py"])
     negative_tests()
     print("AUDIT PASSED")

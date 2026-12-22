@@ -39,4 +39,13 @@ jobs:
           python3 audit/spectra.py
           git diff --exit-code -- lake-manifest.json lean-toolchain
       - name: Replay the package in a fresh environment
-        run: lake env leanchecker --fresh -v BranchSeparation
+        shell: bash
+        run: |
+          set -euo pipefail
+          export_file="$(mktemp --suffix=.export)"
+          lake env leanexport BranchSeparation -- \
+            Branch.openProblem1 Branch.theorem1 Branch.theorem2 \
+            Branch.equal_small Branch.threshold Branch.variance \
+            Branch.no18 Branch.no19 Branch.size18 Branch.size19 \
+            Branch.five14 Branch.five15 > "$export_file"
+          lake env leanchecker --from-export "$export_file"
