@@ -1,8 +1,14 @@
-import BranchSeparation.Seed
+module
+
+public import BranchSeparation.Seed
+
 /-! The infinite family via one fixed seed and a distance-doubling construction.
 For codeword c=(x,F(x)), use (b,c,b,c xor (b,...,b)). Opposite halves
 give complementary distances and two extra disagreements. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {k n : Nat}
 
@@ -37,10 +43,6 @@ theorem grow_db (F : Word k → Word n) (d : Int) (hf : DB F d)
   · have := dist_cross (graph F (rest x)) (graph F (rest y)); omega
   · have := dist_cross' (graph F (rest x)) (graph F (rest y)); omega
   · have := hf (rest x) (rest y) (fun e => ne (congrArg (put _) e)); omega
-
-def large : Nat → Nat
-  | 0 => 61
-  | r+1 => large r + (5+r) + 1 + large r
 
 theorem size_large (r : Nat) :
     (large r : Int) + ((5+r:Nat):Int) + 2 = 68*(2:Int)^r := by

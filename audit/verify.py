@@ -1,16 +1,20 @@
 """Rebuild and audit the Lean project. Python 3.10+ with Lean 4.38.0-rc2 and Lake."""
 from hashlib import sha256
 from pathlib import Path
+import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 os.environ.setdefault("LEAN_NUM_THREADS", "3")
-MODULES = ["Cube","Walsh","Edge","Arrays","Branch","Linear","Witness","Seed","Family","Small","Consequences","Variance"]
+MODULES = ["Cube","Walsh","Edge","Arrays","Branch","Linear","Witness","Seed","Family","Small","Consequences","Variance","Faithful"]
 THEOREMS = ["openProblem1","theorem1","theorem2","equal_small","threshold","variance","no18","no19","size18","size19","five14","five15"]
+CHECKS = ["cube_complete","chi_parity","db_differential"]
+ALLOWED = {"propext","Classical.choice","Quot.sound"}
 EDITS = [
     ("table.set 4 71188", "table.set 4 70164", "one output bit in the length-18 code"),
     ("(witness 15) 10", "(witness 15) 11", "distance 11 for the length-19 code"),
@@ -46,6 +50,14 @@ def frozen():
         data = Path(path).read_text(encoding="utf-8")
         require(digest(data) == expected, "Unexpected modification to " + path)
         if path.endswith(".lean"):
+            require(data.startswith("module\n"), "Missing module header in " + path)
+        if path == "Challenge.lean":
+            # Each compared theorem is stated once and left as a hole.
+            names = json.loads(Path("comparator.json").read_text())["theorem_names"]
+            stated = re.findall(r"(?m)^theorem (\w+)", data)
+            require(sorted(names) == sorted("Branch." + n for n in stated), "Challenge and comparator.json disagree")
+            require(data.count(":= sorry") == len(re.findall(r"\bsorry\b", data)) == len(stated), "Unexpected hole in Challenge")
+        elif path.endswith(".lean"):
             require(not re.search(r"\b(sorry|admit|sorryAx|native_decide|ofReduceBool|axiom|unsafe|extern)\b",data), path)
         if path == "audit/Spec.lean":
             weak = data.replace("OptD 4 14 9", "OptD 4 14 8")
@@ -80,17 +92,17 @@ def main():
     for name in THEOREMS:
         target = f"'Branch.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         require(build.count(target) == 1, "Unexpected axiom list for " + name)
+    for name in CHECKS:
+        found = re.findall(rf"'Branch\.{name}' depends on axioms: \[([^\]]*)\]", build)
+        require(len(found) == 1 and set(found[0].split(", ")) <= ALLOWED, "Unexpected axiom list for " + name)
     run(["lake","env","lean","-DwarningAsError=true","audit/Spec.lean"])
-    # Lean 4.38 leanchecker only supports export-based checking.
-    import tempfile
-    with tempfile.NamedTemporaryFile(suffix=".export", delete=False) as f:
-        export_path = f.name
-    # leanexport writes to stdout; capture it into the export file.
-    import subprocess
-    with open(export_path, "w", encoding="utf-8") as f:
-        subprocess.run(["lake","env","leanexport","BranchSeparation","--"] + ["Branch."+t for t in THEOREMS],
-                       stdout=f, check=True)
-    replay = run(["lake","env","leanchecker","--from-export",export_path])
+    # leanchecker in Lean 4.38 reads an export file.
+    with tempfile.TemporaryDirectory() as scratch:
+        export_path = str(Path(scratch) / "BranchSeparation.export")
+        with open(export_path, "w", encoding="utf-8") as f:
+            subprocess.run(["lake","env","leanexport","BranchSeparation","--"] + ["Branch."+t for t in THEOREMS + CHECKS],
+                           stdout=f, check=True)
+        replay = run(["lake","env","leanchecker","--from-export",export_path])
     require("accepts" in replay, "Kernel replay did not accept the export")
     run([sys.executable,"audit/check.py"])
     negative_tests()

@@ -1,7 +1,13 @@
-import BranchSeparation.Family
+module
+
+public import BranchSeparation.Family
+
 /-! Sharpness of the threshold. Both one-sided existence statements are
 equivalent at every cutoff in the first three smaller dimensions. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {k n : Nat} {d : Int}
 

@@ -1,8 +1,14 @@
-import BranchSeparation.Witness
+module
+
+public import BranchSeparation.Witness
+
 /-! A finite seed for the recursive family. Each output has 26 non-unit
 simplex columns followed by 35 entries of a normalized order-36 Paley
 matrix with its first column deleted. The kernel checks every pair. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 
 def seedRows : List Nat :=

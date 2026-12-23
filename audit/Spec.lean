@@ -1,3 +1,5 @@
+module
+
 import BranchSeparation
 
 /-! Explicit target types. No declarations in the proof package import this file. -/

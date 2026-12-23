@@ -1,6 +1,12 @@
-import BranchSeparation.Small
+module
+
+public import BranchSeparation.Small
+
 /-! Projections, the index bound, and two linear optima with five output bits. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {n k : Nat}
 

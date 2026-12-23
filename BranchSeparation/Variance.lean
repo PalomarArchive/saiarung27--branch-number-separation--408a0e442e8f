@@ -1,8 +1,14 @@
-import BranchSeparation.Consequences
+module
+
+public import BranchSeparation.Consequences
+
 /-! The exact floor in the general edge-variance lemma. The normalized
 inequality is multiplied by n * Q^2, with Q = 2^n, so there are no divisions
 except the two explicit floors. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 
 theorem cap_exact (L d : Int) : Cap L d (8*((L-d)*(L-d)/4)) := by

@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: A separation of linear and differential branch numbers
+  description: >-
+    The differential branch number of a map between spaces of binary words is the
+    least total weight of a nonzero input difference and an output difference it
+    can produce. The linear branch number is the least total weight of a nonzero
+    pair of input and output masks with nonzero Walsh coefficient. This project
+    compares the largest differential branch number of a map from k bits to n bits
+    with the largest linear branch number of a map from n bits to k bits, where
+    all maps are allowed, including nonlinear ones. It proves that the two maxima
+    can differ, which answers Open Problem 1 of Canteaut and Rasoolzadeh (IACR
+    ePrint 2026/3157, version of 4 December 2026). For k = 4 and n = 14, 15, 29, 30
+    the differential maxima are 9, 10, 17, 18 and the linear maxima are 8, 9, 16,
+    17. For every k at least 5 there is an explicit n for which the differential
+    maximum is found exactly and exceeds the linear one. For positive k, the
+    maxima differ for some n at least k if and only if k is at least 4. The linear
+    maxima from 14 and 15 bits to 5 bits are 8 and 9, where Table 1 of that paper
+    gives the ranges 8-9 and 9-10. The upper bounds on linear branch numbers come
+    from an integer count on the edges of the cube, which also gives a variance
+    inequality for binary orthogonal arrays with repeated rows. Combined with a
+    divisibility argument, it shows that an array of length 18 and strength 8 has at
+    least 17920 rows, and one of length 19 and strength 9 at least 35840. Priority has not been
+    established, and the work has not been peer reviewed.
+  authors: [Sai Arun Gunuganti]
+  responsible_maintainers: [Sai Arun Gunuganti]
+  license: CC-BY-4.0
+
+sources:
+  - title: A separation of linear and differential branch numbers
+    authors: [Sai Arun Gunuganti]
+    id: https://doi.org/10.5281/zenodo.25305131
+    type: paper
+    location: Both theorems, the threshold, inequality (1) and the array bounds
+    relationship: formalizes
+    license: CC-BY-4.0
+    author_endorsement: participated
+    note: >-
+      Research preprint of 16 December 2026 by the author of this repository, not
+      peer reviewed. It was released together with version 1.0.0 of this
+      formalization. docs/Proof.md holds its text, with the Lean version updated.
+  - title: Vectorial Boolean Functions with High Linear and Differential Branch Numbers
+    authors: [Anne Canteaut, Shahram Rasoolzadeh]
+    id: https://eprint.iacr.org/2026/3157
+    type: paper
+    location: Definition 3, Table 1 and Open Problem 1, version of 4 December 2026
+    relationship: background
+    note: >-
+      Poses the question answered here. Its Table 1 gives the range 8-9 at
+      dimensions (14,4) and (14,5) and the range 9-10 at (15,4) and (15,5). It does
+      not contain the answer. LB follows its Definition 3, in which masks with zero
+      input part are included.
+  - title: On optimal nonlinear systematic codes
+    authors: [Eleonora Guerrini, Alessio Meneghetti, Massimiliano Sala]
+    id: arXiv:1506.03227
+    type: paper
+    location: Sections V to VII
+    relationship: adapts
+    note: >-
+      Source of the method of joining simplex and Hadamard codes used for the
+      differential lower bounds. The parameters of the codes behind n = 30 and
+      n = 29 already occur in Section VII. That paper compares systematic codes
+      with linear codes and does not consider branch numbers.
+  - title: Systematic codes below the Griesmer bound at distance 9 and 10
+    authors: [Sai Arun Gunuganti]
+    id: https://doi.org/10.5281/zenodo.25254940
+    type: paper
+    relationship: adapts
+    note: Source of the 16-word table behind the differential lower bounds at n = 14 and n = 15.
+  - title: Orthogonal arrays, resilient functions, error-correcting codes, and linear programming bounds
+    authors: [Jürgen Bierbrauer, K. Gopalakrishnan, Douglas R. Stinson]
+    id: https://doi.org/10.1137/S0895480194270950
+    type: paper
+    relationship: background
+    note: >-
+      Classical linear programming bounds for orthogonal arrays. At length 19 and
+      strength 9 the first-moment bound alone is too weak for the result here.
+  - title: Generalizing the Bierbrauer-Friedman bound for orthogonal arrays
+    authors: [Denis S. Krotov, Ferruh Özbudak, Vladimir N. Potapov]
+    id: arXiv:2411.16559
+    type: paper
+    location: Example 2
+    relationship: background
+    note: >-
+      Covers the first-moment estimate that the proof starts from. Its polynomial
+      bound for length 2m and strength m-1 does not exclude the arrays excluded
+      here. docs/Review.md gives the comparison.
+
+related_formalizations:
+  - id: https://github.com/saiarung27/branch-number-4
+    relationship: builds-on
+    note: >-
+      Earlier Lean proof, by the same author, of the two differential optima at
+      n = 14 and n = 15. The word table is reused and checked again here. That
+      repository does not treat the linear side, the infinite family, the threshold
+      or the array bounds.
+
+classification:
+  arxiv: [cs.IT, math.CO, cs.CR]
+  msc2020: ["94D10", "05B15", "94A60", "94B65"]
+
+status:
+  scope: >-
+    Every statement in Challenge.lean is proved, using Lean core only. The exact
+    linear maximum in the infinite family and the attainment of the two array
+    bounds are open and are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: Branch.openProblem1, file: BranchSeparation/Witness.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.theorem1, file: BranchSeparation/Witness.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.theorem2, file: BranchSeparation/Family.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.threshold, file: BranchSeparation/Small.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.five14, file: BranchSeparation/Consequences.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.five15, file: BranchSeparation/Consequences.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.variance, file: BranchSeparation/Variance.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.size18, file: BranchSeparation/Consequences.lean, sorry_count: 0, comparator_config: comparator.json}
+    - {declaration: Branch.size19, file: BranchSeparation/Consequences.lean, sorry_count: 0, comparator_config: comparator.json}
+
+automation:
+  methods:
+    - method: agent
+      models: [Meta Muse Wonder]
+      tool_setup: >-
+        AI-assisted development of the proof, the Lean formalization and the
+        accompanying text for version 1.0.0.
+    - method: agent
+      models: [claude-opus-5-6]
+      framework: Claude
+      tool_setup: >-
+        Port to the Lean module system, the Challenge and Solution files, the
+        three theorems in BranchSeparation/Faithful.lean, this metadata, and a check of
+        the prose against the Lean statements.
+  notes: >-
+    The author directed the work and is responsible for it. All proofs are checked
+    by the Lean kernel. The finite witnesses, such as the 16-word and 32-word tables,
+    are checked by kernel evaluation (decide +kernel). native_decide is not used.
+
+fidelity:
+  divergences: >-
+    The preprint uses normalized Fourier coefficients and real-valued variances.
+    The Lean statements use unnormalized integer sums, so inequality (1) appears
+    multiplied by n * Q^2 with Q = 2^n. Maxima are stated as attained values whose
+    successor is attained by no map. The preprint assumes d <= L in inequality (1),
+    which Lean does not need. For k >= 6 the Lean proof builds the differential
+    witnesses by doubling a checked table at k = 5, where the preprint uses a tensor
+    product of Hadamard matrices. docs/Review.md matches the two normalizations.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No independent review, human or automated, has taken place. The AI model that
+    prepared the Challenge also compared it with the text, which is not an
+    independent check. docs/Review.md records the internal checks and the
+    literature search, and lists what remains open.
+
+alignment:
+  namespace: Branch
+  statements:
+    - {source: Open Problem 1 of Canteaut and Rasoolzadeh, lean: Branch.openProblem1, module: Challenge, status: proved}
+    - {source: Differential branch number in terms of differentials, lean: Branch.db_differential, module: Challenge, status: proved}
+    - {source: The character as a parity of common ones, lean: Branch.chi_parity, module: Challenge, status: proved}
+    - {source: Sums range over each word once, lean: Branch.cube_complete, module: Challenge, status: proved}

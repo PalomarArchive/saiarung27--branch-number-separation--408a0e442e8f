@@ -1,3 +1,5 @@
+module
+
 import BranchSeparation
 open Branch
 set_option maxRecDepth 30000

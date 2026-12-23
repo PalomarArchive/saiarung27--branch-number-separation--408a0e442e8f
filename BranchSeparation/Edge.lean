@@ -1,7 +1,13 @@
-import BranchSeparation.Walsh
+module
+
+public import BranchSeparation.Walsh
+
 /-! An integer version of the variance certificate. Q = 2^n is left uncleared
 until the end. No assumption about a probability distribution is needed. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {n : Nat}
 

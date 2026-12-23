@@ -1,4 +1,7 @@
-import BranchSeparation.Variance
+module
+
+public import BranchSeparation.Faithful
+
 /-! Main results. The declarations live in namespace Branch. -/
 open Branch
 
@@ -27,3 +30,10 @@ open Branch
 #print axioms size19
 #print axioms five14
 #print axioms five15
+
+#check cube_complete
+#check chi_parity
+#check db_differential
+#print axioms cube_complete
+#print axioms chi_parity
+#print axioms db_differential

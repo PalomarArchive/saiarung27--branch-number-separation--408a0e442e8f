@@ -1,5 +1,10 @@
+module
+
 /-! Finite sums and binary vectors. All sums and distances in this project are unnormalized integers. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {α β : Type} {n m : Nat}
 
@@ -86,6 +91,15 @@ theorem put_eq {a b : Bool} {x y : Word n} : put a x = put b y ↔ a = b ∧ x =
 def cube : (n : Nat) → List (Word n)
   | 0 => [nilW]
   | n+1 => (cube n).map (put false) ++ (cube n).map (put true)
+
+/-- The larger dimension in the infinite family. `Family.lean` proves its closed
+form. It is defined here, after `cube`, so that Lean compiles both recursions with
+one shared matcher, as it does in `Challenge.lean`. Comparator needs the compiled
+terms to agree. -/
+def large : Nat → Nat
+  | 0 => 61
+  | r+1 => large r + (5+r) + 1 + large r
+
 theorem cs (f : Word (n+1) → Int) :
     total (cube (n+1)) f = total (cube n) (fun x => f (put false x)) +
     total (cube n) (fun x => f (put true x)) := by
