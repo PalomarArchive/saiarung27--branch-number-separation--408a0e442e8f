@@ -1,6 +1,12 @@
-import BranchSeparation.Edge
+module
+
+public import BranchSeparation.Edge
+
 /-! Doubling, row multiplicities, and the strict bound for the two array sizes. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {n m : Nat}
 

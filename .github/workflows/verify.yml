@@ -38,6 +38,16 @@ jobs:
           python3 audit/verify.py
           python3 audit/spectra.py
           git diff --exit-code -- lake-manifest.json lean-toolchain
+      - name: Compare the proofs with the stated theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          # Ubuntu 24.04 blocks the user namespaces that bubblewrap needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          rm -rf .lake
+          lake comparator --config comparator.json
       - name: Replay the package in a fresh environment
         shell: bash
         run: |
@@ -47,5 +57,6 @@ jobs:
             Branch.openProblem1 Branch.theorem1 Branch.theorem2 \
             Branch.equal_small Branch.threshold Branch.variance \
             Branch.no18 Branch.no19 Branch.size18 Branch.size19 \
-            Branch.five14 Branch.five15 > "$export_file"
+            Branch.five14 Branch.five15 \
+            Branch.cube_complete Branch.chi_parity Branch.db_differential > "$export_file"
           lake env leanchecker --from-export "$export_file"

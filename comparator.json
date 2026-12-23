@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Branch.openProblem1",
+    "Branch.theorem1",
+    "Branch.theorem2",
+    "Branch.threshold",
+    "Branch.five14",
+    "Branch.five15",
+    "Branch.variance",
+    "Branch.size18",
+    "Branch.size19",
+    "Branch.cube_complete",
+    "Branch.chi_parity",
+    "Branch.db_differential"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

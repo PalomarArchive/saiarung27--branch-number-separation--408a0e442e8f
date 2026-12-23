@@ -1,9 +1,15 @@
 name = "BranchSeparation"
 version = "1.0.0"
-defaultTargets = ["BranchSeparation"]
-
-[leanOptions]
-warningAsError = true
+defaultTargets = ["BranchSeparation", "Solution"]
 
 [[lean_lib]]
 name = "BranchSeparation"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Solution"
+leanOptions = { warningAsError = true }
+
+# The statements only. Every proof here is a deliberate hole.
+[[lean_lib]]
+name = "Challenge"

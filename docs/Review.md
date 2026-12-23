@@ -1,12 +1,12 @@
-# Review notes for version 1.0.0
+# Review notes
 
-Prepared 16 December 2026. This is a record of internal checks and a guide for reviewers. No independent human referee report is claimed.
+Prepared 16 December 2026 for version 1.0.0. The section on verification was updated on 23 December 2026 for Lean 4.38.0-rc2. This is a record of internal checks and a guide for reviewers. No independent human referee report is claimed.
 
 ## What the question asks
 
-[Definition 3, page 5](https://opencryptology.org/2026/3157.pdf#page=5) optimizes over maps of binary vector spaces. [Section 3.2 and Open Problem 1, page 13](https://opencryptology.org/2026/3157.pdf#page=13) compare maxima in opposite directions. The paper uses $m$ for the smaller dimension, called $k$ here. Its Table 1 lists the ranges 8–9 and 9–10 for the entries in rows 14 and 15 and column 4. The [record](https://opencryptology.org/2026/3157) displayed the 4 December version at the time of this review.
+[Definition 3, page 5](https://opencryptology.org/2026/3157.pdf#page=5) optimizes over maps of binary vector spaces. [Section 3.2 and Open Problem 1, page 13](https://opencryptology.org/2026/3157.pdf#page=13) compare maxima in opposite directions. The paper uses $m$ for the smaller dimension, called $k$ here. Its Table 1 lists the ranges 8–9 and 9–10 for the entries in rows 14 and 15, in columns 4 and 5. The [record](https://opencryptology.org/2026/3157) displayed the 4 December version at the time of this review.
 
-Read [the target statements](../audit/Spec.lean) alongside [the definitions](../BranchSeparation/Branch.lean). A nonzero differential occurs exactly when a pair of distinct inputs realizes it. The sum of input and output weights of the differential is the distance between the two graph rows. For the other direction take the parity specified by the input and output masks. The signed sum in `LB` is its Walsh coefficient. A mask with zero input and nonzero output is allowed. The zero pair is excluded. The letters “linear” refer to this mask test even when the map is nonlinear.
+Read [Challenge.lean](../Challenge.lean), which contains every definition and target statement and no proofs. A nonzero differential occurs exactly when a pair of distinct inputs realizes it. The sum of input and output weights of the differential is the distance between the two graph rows. For the other direction take the parity specified by the input and output masks. The signed sum in `LB` is its Walsh coefficient. A mask with zero input and nonzero output is allowed. The zero pair is excluded. The letters “linear” refer to this mask test even when the map is nonlinear.
 
 * `OptD` and `OptL` require a witness at the indicated value and rule out the next integer for **every** competing map.
 * `Gap` gives a cutoff attained on the differential side and impossible on the linear side. One such cutoff suffices for the original existence question.
@@ -36,7 +36,9 @@ Searches covered the problem title, author names, MLBN and MDBN, systematic and 
 
 ## What was verified
 
-* The [recorded run](../audit/verified.txt) starts from an empty build cache. Lake builds the twelve component modules and the root module. The audit requires the axiom lists of all twelve headline declarations to be exactly `propext`, `Classical.choice` and `Quot.sound`. It also checks the expanded targets and replays the compiled modules. A separate fresh replay succeeded with the same Lean version. This uses Lean's own kernel.
+* The [recorded run](../audit/verified.txt) starts from an empty build cache. Lake builds the thirteen component modules and the root module. The audit requires the axiom lists of the twelve headline declarations to be exactly `propext`, `Classical.choice` and `Quot.sound`. It also checks the expanded targets and replays the exported proofs with Lean's own kernel.
+* [Faithful.lean](../BranchSeparation/Faithful.lean) proves that `cube` lists each word once, that `chi` is the parity character, and that `DB` is the usual condition on nonzero differentials.
+* Comparator accepts [Solution.lean](../Solution.lean) as a proof of the twelve statements in [Challenge.lean](../Challenge.lean). The exported solution is also accepted by `con-ron`, a second kernel shipped with Lean.
 * The negative control first accepts unchanged [test statements](../audit/Control.lean). Six changes then force failures on the expected lines, including two corrupted witness tables, three inflated distances or mask weights, and a lowered multiplier cap. A seventh change to an audit statement is detected by its hash. The last check detects drift. It does not imply that the changed statement is false.
 * [Python checks](../audit/check.py) compare the stored witness integers with a separate copy, enumerate distances, reconstruct generator columns, derive multipliers directly from the local count and check the cubic. They generate the order-36 Paley matrix and reproduce the Lean seed. The tensor construction is checked for dimensions 5 through 8. Lean proves the family for every dimension from 5 onward by doubling the seed, without invoking a Hadamard existence theorem.
 * [The full transform](../audit/spectra.py) constructs the actual graph indicators for four maps and evaluates all their Walsh coefficients without using the mask formula. The input columns come from the submitted Lean witnesses. The following output omits the zero mask only in the weight histograms.

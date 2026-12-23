@@ -1,7 +1,13 @@
-import BranchSeparation.Branch
+module
+
+public import BranchSeparation.Branch
+
 /-! One generator matrix gives lower bounds for both optimization problems.
 The columns of the identity block are implicit. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {k n m : Nat}
 def xorW (x y : Word n) : Word n := fun i => x i ^^ y i

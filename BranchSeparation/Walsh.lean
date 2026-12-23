@@ -1,6 +1,12 @@
-import BranchSeparation.Cube
+module
+
+public import BranchSeparation.Cube
+
 /-! Walsh characters of binary words, Parseval, and the cube adjacency operator. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {n : Nat}
 

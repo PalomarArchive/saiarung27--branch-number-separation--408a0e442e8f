@@ -1,8 +1,14 @@
-import BranchSeparation.Linear
+module
+
+public import BranchSeparation.Linear
+
 /-! Concrete optimal values, checked by reduction in the Lean kernel. -/
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 6000000
+
+@[expose] public section
+
 namespace Branch
 variable {k n : Nat}
 

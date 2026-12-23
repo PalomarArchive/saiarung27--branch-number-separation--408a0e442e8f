@@ -1,8 +1,14 @@
-import BranchSeparation.Arrays
+module
+
+public import BranchSeparation.Arrays
+
 /-! Branch numbers in the reversed dimensions of Canteaut and Rasoolzadeh.
 A map is completely unrestricted. The linear branch number is tested on
 every nontrivial input/output mask, including masks whose input part is zero. -/
 set_option autoImplicit false
+
+@[expose] public section
+
 namespace Branch
 variable {k n m : Nat}
 
