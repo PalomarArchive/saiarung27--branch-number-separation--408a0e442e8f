@@ -123,7 +123,7 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Muse Wonder]
+      models: [Meta Muse Wonder]
       tool_setup: >-
         AI-assisted development of the proof, the Lean formalization and the
         accompanying text for version 1.0.0.
